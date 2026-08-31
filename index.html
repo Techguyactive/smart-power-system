@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Power Management System for Iwofe Ultra-Modern Market">
+  <title>SPMS | Iwofe Ultra-Modern Market</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SP</div>
+        <div>
+          <strong>SPMS</strong>
+          <span>Smart Power</span>
+        </div>
+      </div>
+
+      <div class="market-label">IWOFE ULTRA-MODERN MARKET</div>
+
+      <nav>
+        <button class="nav-item active" data-section="overview"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-section="energy"><span>⚡</span> Energy</button>
+        <button class="nav-item" data-section="stalls"><span>▦</span> 25 Stalls</button>
+        <button class="nav-item" data-section="billing"><span>₦</span> Billing</button>
+        <button class="nav-item" data-section="faults"><span>!</span> Fault Center</button>
+        <button class="nav-item" data-section="reports"><span>▤</span> Reports</button>
+        <button class="nav-item" data-section="settings"><span>⚙</span> Settings</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status"><i></i> System Online</div>
+        <small>Prototype v1.0</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div>
+          <h1 id="pageTitle">Power Overview</h1>
+          <p>Real-time energy management for 25 market stalls</p>
+        </div>
+        <div class="top-actions">
+          <span class="clock" id="clock">--:--:--</span>
+          <button class="icon-btn" id="alertBtn" title="Fault alerts">🔔<b id="alertCount">2</b></button>
+          <div class="avatar">M</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div id="toast" class="toast"></div>
+
+        <!-- OVERVIEW -->
+        <section class="page-section active" id="overview">
+          <div class="hero">
+            <div>
+              <span class="eyebrow">SMART POWER MANAGEMENT SYSTEM</span>
+              <h2>Reliable renewable energy for Iwofe Market.</h2>
+              <p>Monitor solar generation, battery storage, grid backup, stall consumption, faults and billing from one control center.</p>
+            </div>
+            <div class="hero-status">
+              <span class="pulse"></span>
+              <div><strong>Normal Operation</strong><small>Last update: <span id="lastUpdate">just now</span></small></div>
+            </div>
+          </div>
+
+          <div class="cards">
+            <article class="metric-card">
+              <div class="metric-icon solar">☀</div>
+              <div><span>Solar Generation</span><strong id="solarKw">6.8 kW</strong><small id="solarToday">31.4 kWh today</small></div>
+              <em class="up">+8.4%</em>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon battery">🔋</div>
+              <div><span>Battery Level</span><strong id="batteryPct">78%</strong><small id="batteryKwh">19.5 / 25 kWh</small></div>
+              <em class="up">Healthy</em>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon load">⚡</div>
+              <div><span>Market Load</span><strong id="loadKw">6.2 kW</strong><small>25 stalls connected</small></div>
+              <em class="neutral" id="loadState">Normal</em>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon grid">▰</div>
+              <div><span>Grid Status</span><strong id="gridStatus">AVAILABLE</strong><small>Backup source ready</small></div>
+              <em class="up">Standby</em>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <div class="panel-head">
+                <div><h3>Energy Flow</h3><p>Current power distribution</p></div>
+                <select id="periodSelect"><option>Today</option><option>This Week</option><option>This Month</option></select>
+              </div>
+              <div class="energy-flow">
+                <div class="flow-node solar-node"><span>☀</span><b>Solar</b><strong id="flowSolar">6.8 kW</strong></div>
+                <div class="flow-line"><i></i></div>
+                <div class="flow-node controller-node"><span>◈</span><b>Controller</b><strong>SMART</strong></div>
+                <div class="flow-branches">
+                  <div><div class="flow-line"><i></i></div><div class="flow-node battery-node"><span>🔋</span><b>Battery</b><strong id="flowBattery">78%</strong></div></div>
+                  <div><div class="flow-line"><i></i></div><div class="flow-node load-node"><span>⚡</span><b>Market</b><strong id="flowLoad">6.2 kW</strong></div></div>
+                  <div><div class="flow-line"><i></i></div><div class="flow-node grid-node"><span>▰</span><b>Grid</b><strong>READY</strong></div></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head"><div><h3>System Health</h3><p>Live component condition</p></div><span class="badge good">GOOD</span></div>
+              <div class="health-list">
+                <div><span>Solar array</span><b>100%</b><div class="bar"><i style="width:100%"></i></div></div>
+                <div><span>Battery bank</span><b>94%</b><div class="bar"><i style="width:94%"></i></div></div>
+                <div><span>Inverter</span><b>98%</b><div class="bar"><i style="width:98%"></i></div></div>
+                <div><span>Smart meters</span><b>96%</b><div class="bar"><i style="width:96%"></i></div></div>
+                <div><span>IoT connection</span><b>99%</b><div class="bar"><i style="width:99%"></i></div></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel chart-panel">
+              <div class="panel-head"><div><h3>Energy Performance</h3><p>Estimated daily profile</p></div><span class="legend"><i></i> Renewable <i></i> Consumption</span></div>
+              <div class="chart-wrap"><canvas id="energyChart"></canvas></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><h3>Recent Activity</h3><p>Latest system events</p></div><button class="text-btn" data-section="faults">View all</button></div>
+              <div class="activity-list" id="activityList"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ENERGY -->
+        <section class="page-section" id="energy">
+          <div class="section-heading"><div><span class="eyebrow">ENERGY MANAGEMENT</span><h2>Generation & consumption</h2><p>Track the complete electricity lifecycle of the market.</p></div><button class="primary-btn" id="simulateBtn">↻ Simulate Reading</button></div>
+          <div class="cards">
+            <article class="metric-card"><div class="metric-icon solar">☀</div><div><span>Solar Today</span><strong id="energySolar">31.4 kWh</strong><small>Target: 35 kWh</small></div></article>
+            <article class="metric-card"><div class="metric-icon load">⚡</div><div><span>Consumption Today</span><strong id="energyConsumption">28.7 kWh</strong><small>82% of daily target</small></div></article>
+            <article class="metric-card"><div class="metric-icon battery">🔋</div><div><span>Battery Stored</span><strong id="energyBattery">19.5 kWh</strong><small>25 kWh nominal capacity</small></div></article>
+            <article class="metric-card"><div class="metric-icon grid">▰</div><div><span>Grid Energy</span><strong id="energyGrid">4.2 kWh</strong><small>Backup usage today</small></div></article>
+          </div>
+          <div class="grid-2">
+            <article class="panel chart-panel"><div class="panel-head"><div><h3>24-Hour Energy Profile</h3><p>Renewable generation vs market demand</p></div></div><div class="chart-wrap large"><canvas id="energyChart2"></canvas></div></article>
+            <article class="panel"><div class="panel-head"><div><h3>Source Mix</h3><p>Today's estimated contribution</p></div></div><div class="donut-wrap"><div class="donut" id="donut"><span>82%<small>Renewable</small></span></div><div class="source-legend"><p><i class="dot solar-dot"></i> Solar <b>72%</b></p><p><i class="dot battery-dot"></i> Battery <b>10%</b></p><p><i class="dot grid-dot"></i> Grid <b>18%</b></p></div></div></article>
+          </div>
+        </section>
+
+        <!-- STALLS -->
+        <section class="page-section" id="stalls">
+          <div class="section-heading"><div><span class="eyebrow">INDIVIDUAL METERING</span><h2>25 Market Stalls</h2><p>Monitor consumption and status for every connected stall.</p></div><div class="search-box">⌕ <input id="stallSearch" placeholder="Search stall..."></div></div>
+          <div class="stall-summary"><span><b id="onlineCount">23</b> Online</span><span><b>1</b> Warning</span><span><b>1</b> Offline</span><span>Total today: <b id="totalStallEnergy">28.7 kWh</b></span></div>
+          <div class="stall-grid" id="stallGrid"></div>
+        </section>
+
+        <!-- BILLING -->
+        <section class="page-section" id="billing">
+          <div class="section-heading"><div><span class="eyebrow">AUTOMATED BILLING</span><h2>Energy billing center</h2><p>Bills are calculated from actual smart-meter consumption.</p></div><button class="primary-btn" id="generateAllBtn">Generate All Bills</button></div>
+          <div class="cards">
+            <article class="metric-card"><div class="metric-icon load">₦</div><div><span>Current Tariff</span><strong id="tariffDisplay">₦220/kWh</strong><small>Configurable market tariff</small></div></article>
+            <article class="metric-card"><div class="metric-icon solar">▤</div><div><span>Monthly Energy</span><strong id="monthlyEnergy">1,050 kWh</strong><small>Estimated 25-stall demand</small></div></article>
+            <article class="metric-card"><div class="metric-icon battery">₦</div><div><span>Estimated Revenue</span><strong id="monthlyRevenue">₦231,000</strong><small>At current tariff</small></div></article>
+            <article class="metric-card"><div class="metric-icon grid">✓</div><div><span>Billing Accuracy</span><strong>100%</strong><small>Meter-based calculation</small></div></article>
+          </div>
+          <article class="panel">
+            <div class="panel-head"><div><h3>Current Month Bills</h3><p>Estimated from meter readings</p></div><div class="table-actions"><input id="billingSearch" placeholder="Search stall..."><button class="secondary-btn" id="exportBtn">Export CSV</button></div></div>
+            <div class="table-scroll"><table><thead><tr><th>Stall</th><th>Status</th><th>Usage</th><th>Tariff</th><th>Amount</th><th>Due</th><th>Action</th></tr></thead><tbody id="billingBody"></tbody></table></div>
+          </article>
+        </section>
+
+        <!-- FAULTS -->
+        <section class="page-section" id="faults">
+          <div class="section-heading"><div><span class="eyebrow">FAULT CENTER</span><h2>Alerts & diagnostics</h2><p>Identify abnormal conditions before they become major failures.</p></div><button class="secondary-btn" id="clearFaultsBtn">Clear Resolved</button></div>
+          <div class="cards">
+            <article class="metric-card"><div class="metric-icon fault">!</div><div><span>Active Alerts</span><strong id="activeFaults">2</strong><small>Requires attention</small></div></article>
+            <article class="metric-card"><div class="metric-icon warning">△</div><div><span>Warnings</span><strong>1</strong><small>Monitor condition</small></div></article>
+            <article class="metric-card"><div class="metric-icon battery">✓</div><div><span>Resolved Today</span><strong>4</strong><small>Logged automatically</small></div></article>
+          </div>
+          <div class="fault-list" id="faultList"></div>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="page-section" id="reports">
+          <div class="section-heading"><div><span class="eyebrow">REPORTING</span><h2>Energy reports</h2><p>Management-ready summaries for the market.</p></div><button class="primary-btn" id="downloadReportBtn">Download Report</button></div>
+          <div class="report-grid">
+            <article class="panel report-card"><span>Monthly demand</span><strong>1,050 kWh</strong><p>Estimated consumption across 25 stalls.</p></article>
+            <article class="panel report-card"><span>Renewable contribution</span><strong>82%</strong><p>Target contribution from solar and stored energy.</p></article>
+            <article class="panel report-card"><span>Grid dependence</span><strong>18%</strong><p>Backup usage under the current simulation.</p></article>
+            <article class="panel report-card"><span>Stall coverage</span><strong>25 / 25</strong><p>All stalls configured for smart metering.</p></article>
+          </div>
+          <article class="panel"><div class="panel-head"><div><h3>Project Performance Indicators</h3><p>Design targets for the prototype</p></div></div><div class="kpi-list"><div><span>Power reliability improvement target</span><b>≥ 90%</b></div><div><span>Renewable energy contribution target</span><b>≥ 70%</b></div><div><span>Individual metering coverage</span><b>100%</b></div><div><span>Automated billing coverage</span><b>100%</b></div><div><span>Fault alert response target</span><b>&lt; 5 min</b></div></div></article>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page-section" id="settings">
+          <div class="section-heading"><div><span class="eyebrow">SYSTEM CONFIGURATION</span><h2>Settings</h2><p>Configure the prototype's operating parameters.</p></div><button class="primary-btn" id="saveSettingsBtn">Save Settings</button></div>
+          <div class="settings-grid">
+            <article class="panel form-panel"><h3>Energy & Billing</h3>
+              <label>Energy tariff (₦/kWh)<input type="number" id="tariffInput" value="220" min="0"></label>
+              <label>Daily market target (kWh)<input type="number" id="targetInput" value="35" min="1"></label>
+              <label>Battery capacity (kWh)<input type="number" id="capacityInput" value="25" min="1"></label>
+            </article>
+            <article class="panel form-panel"><h3>System Configuration</h3>
+              <label>Solar capacity (kWp)<input type="number" value="10.45" disabled></label>
+              <label>Hybrid inverter (kVA)<input type="number" value="15" disabled></label>
+              <label>Smart meters<input type="number" value="25" disabled></label>
+            </article>
+          </div>
+          <article class="panel info-panel"><h3>Prototype Notice</h3><p>This front-end prototype uses simulated readings. In the deployed system, JavaScript would receive real measurements from an IoT gateway/API connected to smart meters, sensors, the inverter and battery management system.</p></article>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
